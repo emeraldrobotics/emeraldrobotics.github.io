@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import type { Portrait } from '@/data/portraits';
 import BinaryPortrait from '@/components/BinaryPortrait';
+import FramedPortrait from '@/components/FramedPortrait';
 import './ChromaGrid.css';
 
 export interface ChromaItem {
@@ -29,37 +30,6 @@ export interface ChromaGridProps {
 }
 
 type SetterFn = (v: number | string) => void;
-
-/* Frames are measured in "torsos": top of the head to the crest on the chest.
-   That is what makes photos shot from very different distances line up. */
-const FRAME_HEIGHT = 1.45;
-const HEADROOM = 0.18;
-const FRAME_RATIO = 3 / 4;
-const CREST_WIDTH = 0.135;
-const CREST_RATIO = 504 / 464;
-
-function ShirtPortrait({ item, portrait: p }: { item: ChromaItem; portrait: Portrait }) {
-  const head = p.height * p.top / 100;
-  const x = p.width * p.x / 100;
-  const y = p.height * p.crest / 100;
-  const torso = y - head;
-  const h = torso * FRAME_HEIGHT;
-  const w = h * FRAME_RATIO;
-  const size = torso * CREST_WIDTH;
-  const logoHeight = size * CREST_RATIO;
-  // Photo and print share one coordinate system, so resizing cannot separate them.
-  return (
-    <svg className="shirt-portrait" viewBox={`${x - w / 2} ${head - torso * HEADROOM} ${w} ${h}`} role="img" aria-label={item.title} preserveAspectRatio="xMidYMid slice">
-      <image href={item.image} width={p.width} height={p.height} />
-      {!p.printed && (
-        <>
-          <image href="/assets/ehs-crest.png" x={x - size / 2} y={y - logoHeight / 2} width={size} height={logoHeight} />
-          <text x={x} y={y + logoHeight / 2 + size * 0.24} textAnchor="middle" fill="#e3f8f3" fontFamily="sans-serif" fontSize={size * 0.14} fontWeight="600">EMERALD ROBOTICS</text>
-        </>
-      )}
-    </svg>
-  );
-}
 
 export const ChromaGrid: React.FC<ChromaGridProps> = ({
   items,
@@ -218,7 +188,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
           }
         >
           <div className="chroma-img-wrapper">
-            {c.portrait && <ShirtPortrait item={c} portrait={c.portrait} />}
+            {c.portrait && c.image && <FramedPortrait src={c.image} name={c.title} portrait={c.portrait} />}
             {!c.portrait && c.image && <img src={c.image} alt={c.title} loading="lazy" />}
             {!c.image && <BinaryPortrait name={c.title} tint={c.borderColor ?? '#4fe0d8'} />}
           </div>

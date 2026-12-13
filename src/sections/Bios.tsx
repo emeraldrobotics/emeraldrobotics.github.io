@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { captain, coaches, members, type Member } from '@/data/team';
 import { portraitOf } from '@/data/portraits';
 import { memberCountLabel, teams } from '@/data/site';
+import FramedPortrait from '@/components/FramedPortrait';
 import ChromaGrid from '@/components/reactbits/ChromaGrid';
 import GlareHover from '@/components/reactbits/GlareHover';
 import GlassSurface from '@/components/reactbits/GlassSurface';
@@ -45,6 +46,8 @@ const toItem = (m: Member) => {
     gradient: `linear-gradient(160deg, ${t.tint}66, rgba(10,12,17,0.92))`,
   };
 };
+
+const captainPortrait = portraitOf(captain.photo);
 
 const WHEEL = ['Everyone', 'Mechanical', 'Software', 'Outreach'] as const;
 
@@ -112,7 +115,9 @@ export default function Bios() {
             <div className="lead-row">
               <Reveal as="article" className="lead pane" y={12}>
                 <div className="lead__img">
-                  <img src={captain.photo} alt={captain.name} loading="lazy" />
+                  {captainPortrait
+                    ? <FramedPortrait src={captain.photo} name={captain.name} portrait={captainPortrait} />
+                    : <img src={captain.photo} alt={captain.name} loading="lazy" />}
                 </div>
                 <div>
                   <p className="mono lead__role">{captain.title}</p>
