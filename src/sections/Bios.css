@@ -42,14 +42,14 @@
    which neither fills nor fits our container. Override to a fluid grid and let
    the cards flex; the component's spotlight logic is unaffected. */
 .bios__chroma {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)) !important;
-  gap: 0.7rem !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 14rem), 1fr)) !important;
+  gap: 0.9rem !important;
   justify-content: stretch !important;
   padding: 0 !important;
 }
 .bios__chroma .chroma-card {
   width: 100% !important;
-  border-radius: 3px;
+  border-radius: 14px;
 }
 /* the portrait crop keeps 14 very differently-framed photos reading as a set */
 .bios__chroma .chroma-card { align-self: stretch; }
@@ -64,7 +64,7 @@
 }
 .bios__chroma .chroma-img-wrapper img {
   width: 100% !important; height: 100% !important;
-  object-fit: contain !important; object-position: center;
+  object-fit: cover !important; object-position: center;
   background: #000;
 }
 
@@ -76,20 +76,22 @@
 .bios__chroma .chroma-info {
   grid-template-columns: 1fr !important;
   gap: 0.12rem !important;
-  padding: 0.6rem 0.7rem 0.75rem;
+  padding: 0.5rem 0.95rem 1.1rem;
 }
-.bios__chroma .name { font-family: var(--display); font-variation-settings: 'wdth' 104, 'wght' 650; font-size: 0.8125rem; line-height: 1.2; }
+.bios__chroma .name { font-family: var(--display); font-variation-settings: 'wdth' 104, 'wght' 650; font-size: 1.0625rem; line-height: 1.2; }
 .bios__chroma .role, .bios__chroma .handle {
-  font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase;
 }
 /* clamp the quote so cards settle to a common height */
 .bios__chroma .location {
   text-transform: none; letter-spacing: 0; font-family: var(--sans);
-  font-size: 0.6875rem; line-height: 1.35; color: var(--ink-3);
+  font-size: 0.875rem; line-height: 1.4; color: var(--ink-2); margin-top: 0.3rem;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.bios__chroma .handle { color: var(--ink-4); }
+.bios__chroma .handle { color: var(--ink-3); }
+/* the spotlight still follows the cursor, but nobody waits in the dark for it */
+.bios__chroma .chroma-overlay, .bios__chroma .chroma-fade { background: rgba(4, 5, 8, 0.08); }
 .bios__chroma .role { color: var(--accent); }
 
 .bio__name {

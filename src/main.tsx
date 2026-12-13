@@ -1,10 +1,5 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import '@/styles/tokens.css';
-import App from './App';
+import { boot } from './boot';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+/* The app is a separate chunk so the loading screen, which is tiny, can be
+   drawing while the app is still downloading. */
+void boot(() => import('./mount'));

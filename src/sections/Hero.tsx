@@ -22,37 +22,37 @@ export default function Hero({ onTab }: { onTab: (t: 'robot' | 'contact') => voi
           <ParticleText
             text="EMERALD HIGH"
             fontFamily="Archivo, sans-serif"
-            fontWeight={700}
+            fontWeight={800}
             fontSize="clamp(1.6rem, min(4.4vw, 5.6vh), 3.4rem)"
             color="#f2f4f7"
             highlightColor="#4fe0d8"
-            particleSize={1.5}
-            density={4.2}
+            particleSize={1.6}
+            density={2}
             scatter={120}
             gatherDuration={1.5}
             stagger={0.4}
             pointerRepel={38}
             repelRadius={95}
             idleDrift={0.25}
-            glow
+            glow={false}
             className="hero__particles"
           />
           <ParticleText
             text="ROBOTICS"
             fontFamily="Archivo, sans-serif"
-            fontWeight={700}
+            fontWeight={800}
             fontSize="clamp(1.6rem, min(4.4vw, 5.6vh), 3.4rem)"
             color="#4fe0d8"
             highlightColor="#a9f5f0"
-            particleSize={1.5}
-            density={4.2}
+            particleSize={1.6}
+            density={2}
             scatter={120}
             gatherDuration={1.7}
             stagger={0.45}
             pointerRepel={38}
             repelRadius={95}
             idleDrift={0.25}
-            glow
+            glow={false}
             className="hero__particles"
           />
         </h1>
@@ -120,6 +120,10 @@ export default function Hero({ onTab }: { onTab: (t: 'robot' | 'contact') => voi
           <div className="hero__stat hero__stat--robot">
             <dt className="mono-sm"><span className="hero__ico"><RobotIcon size={15} /></span>Robot</dt>
             <dd>{program.robot}</dd>
+            {/* Where KG parks after driving through the loading screen (src/boot). */}
+            <dd className="hero__kg" data-kg-dock>
+              <img src="/assets/boot/kg-parked.webp" alt={`${program.robot}, our DECODE robot`} width="480" height="384" />
+            </dd>
           </div>
           {awards.map(a => (
             <div className="hero__stat hero__stat--award" key={a.title}>

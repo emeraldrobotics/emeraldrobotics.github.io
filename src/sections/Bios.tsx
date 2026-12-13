@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { captain, coaches, members, type Member } from '@/data/team';
+import { portraitOf } from '@/data/portraits';
 import { memberCountLabel, teams } from '@/data/site';
 import ChromaGrid from '@/components/reactbits/ChromaGrid';
 import GlareHover from '@/components/reactbits/GlareHover';
@@ -23,10 +24,10 @@ const GROUPS = [
 
 const monogram = (name: string) => {
   const initials = name.split(' ').map(p => p[0]).slice(0, 2).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500">
-    <rect width="400" height="500" fill="#0f131b"/>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="534">
+    <rect width="400" height="534" fill="#0f131b"/>
     <text x="50%" y="52%" font-family="Archivo, sans-serif" font-size="150" font-weight="700"
-      fill="#3a4356" text-anchor="middle" dominant-baseline="middle">${initials}</text>
+      fill="#8592aa" text-anchor="middle" dominant-baseline="middle">${initials}</text>
   </svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 };
@@ -39,36 +40,11 @@ const TEAM = {
   DFR: { label: 'Dark Force', tint: '#8b7bff' },
 } as const;
 
-// Coordinates are measured in each original photo, below the collar.
-const SHIRT_LOGOS: Record<string, { width: number; height: number; x: number; y: number }> = {
-  'alex-xu': { width: 1229, height: 1280, x: 50, y: 65 },
-  'arnav-gupta': { width: 1132, height: 1389, x: 50, y: 61 },
-  'arpit-panda': { width: 1122, height: 1402, x: 51, y: 76 },
-  'aryan-guddala': { width: 1086, height: 1448, x: 52, y: 76 },
-  'corey-wan': { width: 1128, height: 1394, x: 51, y: 73 },
-  'david-zhang': { width: 1128, height: 1394, x: 50, y: 72 },
-  'fadhil-kudbudeen': { width: 1086, height: 1448, x: 51, y: 55 },
-  'gautham-ramalingam': { width: 1210, height: 1300, x: 51, y: 56 },
-  'guhan-bala': { width: 1213, height: 1296, x: 51, y: 56 },
-  'hussam-bajwa': { width: 1214, height: 1295, x: 51, y: 56 },
-  'ishita-singh': { width: 1064, height: 1478, x: 50, y: 68 },
-  'nithya-ganni': { width: 1136, height: 1385, x: 50, y: 79 },
-  'raghav-shah': { width: 970, height: 1622, x: 50, y: 40 },
-  'rithik-reddy-kesani': { width: 964, height: 1632, x: 52, y: 56 },
-  'ryan-hoang': { width: 1229, height: 1280, x: 52, y: 84 },
-  'varshil-kaipu': { width: 1160, height: 1356, x: 51, y: 68 },
-  'viraj-jaura': { width: 1203, height: 1308, x: 50, y: 52 },
-  'vivek-vasishta': { width: 1207, height: 1303, x: 50, y: 54 },
-};
-
-const shirtLogo = (photo?: string | null) =>
-  photo ? SHIRT_LOGOS[photo.split('/').pop()?.replace(/\.webp$/, '') ?? ''] : undefined;
-
 const toItem = (m: Member) => {
   const t = TEAM[m.team];
   return {
     image: m.photo ?? monogram(m.name),
-    shirtLogo: shirtLogo(m.photo),
+    portrait: m.photo ? portraitOf(m.photo) : undefined,
     title: m.name,
     subtitle: t.label,
     /* grade and favourite are empty for the members supplied as first names

@@ -17,6 +17,7 @@
     <meta property="og:image" content="%SITE_ORIGIN%/assets/sfrCover.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <link rel="preload" as="image" href="/assets/boot/kg-run.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -44,6 +45,13 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Loading screen. Lives here, not in React, so it is up before the app's
+         JavaScript has downloaded. Driven and removed by src/boot. -->
+    <div id="boot" class="boot">
+      <canvas class="boot__canvas" aria-hidden="true"></canvas>
+      <p class="boot__status" role="progressbar" aria-label="Loading site" aria-valuemin="0" aria-valuemax="100"></p>
+    </div>
+    <noscript><style>.boot { display: none; }</style></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

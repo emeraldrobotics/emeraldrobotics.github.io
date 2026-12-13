@@ -297,16 +297,6 @@ export const members: Member[] = [
     "photo": "/assets/members/aryan-guddala.webp"
   },
   {
-    "name": "Irya",
-    "team": "DFR",
-    "groups": [
-      "Software"
-    ],
-    "grade": "",
-    "favorite": "",
-    "photo": null
-  },
-  {
     "name": "Leo",
     "team": "DFR",
     "groups": [

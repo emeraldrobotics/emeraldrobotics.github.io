@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
+import type { Portrait } from '@/data/portraits';
 import './ChromaGrid.css';
 
 export interface ChromaItem {
@@ -11,7 +12,7 @@ export interface ChromaItem {
   borderColor?: string;
   gradient?: string;
   url?: string;
-  shirtLogo?: { width: number; height: number; x: number; y: number };
+  portrait?: Portrait;
 }
 
 export interface ChromaGridProps {
@@ -27,18 +28,33 @@ export interface ChromaGridProps {
 
 type SetterFn = (v: number | string) => void;
 
-function ShirtPortrait({ item }: { item: ChromaItem }) {
-  const mark = item.shirtLogo!;
-  const size = mark.width * 0.085;
-  const logoHeight = size * 504 / 464;
-  const x = mark.width * mark.x / 100;
-  const y = mark.height * mark.y / 100;
+/* Frames are measured in "torsos": top of the head to the crest on the chest.
+   That is what makes photos shot from very different distances line up. */
+const FRAME_HEIGHT = 1.45;
+const HEADROOM = 0.18;
+const FRAME_RATIO = 3 / 4;
+const CREST_WIDTH = 0.135;
+const CREST_RATIO = 504 / 464;
+
+function ShirtPortrait({ item, portrait: p }: { item: ChromaItem; portrait: Portrait }) {
+  const head = p.height * p.top / 100;
+  const x = p.width * p.x / 100;
+  const y = p.height * p.crest / 100;
+  const torso = y - head;
+  const h = torso * FRAME_HEIGHT;
+  const w = h * FRAME_RATIO;
+  const size = torso * CREST_WIDTH;
+  const logoHeight = size * CREST_RATIO;
   // Photo and print share one coordinate system, so resizing cannot separate them.
   return (
-    <svg className="shirt-portrait" viewBox={`0 0 ${mark.width} ${mark.height}`} role="img" aria-label={item.title} preserveAspectRatio="xMidYMid meet">
-      <image href={item.image} width={mark.width} height={mark.height} />
-      <image href="/assets/ehs-crest.png" x={x - size / 2} y={y - logoHeight / 2} width={size} height={logoHeight} />
-      <text x={x} y={y + logoHeight / 2 + mark.width * 0.02} textAnchor="middle" fill="#e3f8f3" fontFamily="sans-serif" fontSize={mark.width * 0.012} fontWeight="600">EMERALD ROBOTICS</text>
+    <svg className="shirt-portrait" viewBox={`${x - w / 2} ${head - torso * HEADROOM} ${w} ${h}`} role="img" aria-label={item.title} preserveAspectRatio="xMidYMid slice">
+      <image href={item.image} width={p.width} height={p.height} />
+      {!p.printed && (
+        <>
+          <image href="/assets/ehs-crest.png" x={x - size / 2} y={y - logoHeight / 2} width={size} height={logoHeight} />
+          <text x={x} y={y + logoHeight / 2 + size * 0.24} textAnchor="middle" fill="#e3f8f3" fontFamily="sans-serif" fontSize={size * 0.14} fontWeight="600">EMERALD ROBOTICS</text>
+        </>
+      )}
     </svg>
   );
 }
@@ -200,7 +216,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
           }
         >
           <div className="chroma-img-wrapper">
-            {c.shirtLogo ? <ShirtPortrait item={c} /> : <img src={c.image} alt={c.title} loading="lazy" />}
+            {c.portrait ? <ShirtPortrait item={c} portrait={c.portrait} /> : <img src={c.image} alt={c.title} loading="lazy" />}
           </div>
           <footer className="chroma-info">
             <h3 className="name">{c.title}</h3>

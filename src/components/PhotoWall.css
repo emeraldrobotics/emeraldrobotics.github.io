@@ -21,10 +21,10 @@
 .wall__layer.is-on { opacity: 1; }
 
 @keyframes wall-drift {
-  from { transform: scale(1.06) translate3d(-1.5%, -1%, 0); }
+  from { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
   to   { transform: scale(1.14) translate3d(1.5%, 1.5%, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wall__layer { animation: none; transition: none; transform: none; }
+  .wall__layer { animation: none; transition: none; transform: scale(1.1); }
 }

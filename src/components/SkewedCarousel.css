@@ -59,6 +59,7 @@
   object-fit: cover;
   display: block;
   user-select: none;
+  scale: 1.08;             /* crops the thin black bars some of these files have */
 }
 
 .skew__cap {

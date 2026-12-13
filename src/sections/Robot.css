@@ -19,7 +19,7 @@
   border: 1px solid var(--glass-edge); background: var(--card);
 }
 .robot__shot img {
-  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; scale: 1.08;
   filter: saturate(0.92); transition: transform 620ms var(--ease), filter 620ms var(--ease);
 }
 .robot__shot:hover img { transform: scale(1.06); filter: none; }

@@ -1,0 +1,24 @@
+html.has-pollen:not(.pollen-native), html.has-pollen:not(.pollen-native) * { cursor: none !important; }
+
+/* above the loading screen too, so the pointer never disappears */
+.pollen {
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077 20.4%, 1.121 22.7%, 1.149 25.2%, 1.159 27.8%, 1.145 31%, 1.049 41.5%, 1.004 48.2%, 0.982 55.2%, 0.981 62.8%, 1.001 84.4%, 1);
+  position: fixed; inset: 0; z-index: 10000; pointer-events: none; display: none; contain: layout style;
+}
+.has-pollen.pollen-in:not(.pollen-native) .pollen { display: block; }
+
+.pollen__ball, .pollen__ring { position: absolute; left: 0; top: 0; will-change: translate; }
+.pollen__ball {
+  width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,0.55));
+  transition: scale 260ms var(--spring);
+}
+.pollen__ring { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+.pollen__lens { width: 100%; height: 100%; scale: 0.2; opacity: 0; transition: scale 420ms var(--spring), opacity 160ms linear; }
+.pollen__lens .lg__lens { background: rgba(255,255,255,0.03); }
+
+.pollen-on .pollen__ball { scale: 0.38; }
+.pollen-on .pollen__lens { scale: 1; opacity: 1; }
+.pollen-down .pollen__ball { scale: 0.8; }
+.pollen-down.pollen-on .pollen__lens { scale: 0.78; }
+@media (prefers-reduced-motion: reduce) { .pollen__ball, .pollen__lens { transition: none; } }

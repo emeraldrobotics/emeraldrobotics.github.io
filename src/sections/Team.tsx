@@ -56,7 +56,7 @@ export default function Team() {
         <div className="team__grid">
           <div className="team__lead">
             <p className="lede">
-              {program.name} runs two FIRST Tech Challenge teams out of {program.school}
+              {program.name} runs two FIRST Tech Challenge teams out of {program.school}{' '}
               in {program.city}. We design, build and program competition robots — and along the
               way we build the engineering habits that outlast any one season.
             </p>

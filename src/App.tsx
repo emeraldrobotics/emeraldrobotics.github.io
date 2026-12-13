@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import Backdrop from '@/components/Backdrop';
+import PollenCursor from '@/components/PollenCursor';
 import Nav, { TABS, type TabId } from '@/sections/Nav';
 import Hero from '@/sections/Hero';
 import PartnerStrip from '@/sections/PartnerStrip';
@@ -71,6 +72,7 @@ export default function App() {
           <Admin open onClose={() => { setAdmin(false); if (window.location.hash === '#admin') history.replaceState(null, '', './'); }} />
         </Suspense>
       )}
+      <PollenCursor />
     </>
   );
 }
