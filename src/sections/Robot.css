@@ -80,7 +80,7 @@
   border-color: var(--rule) !important;
   border-radius: 2px !important;
 }
-.robot__bento .magic-bento-card__label { font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.robot__bento .magic-bento-card__label { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
 .robot__bento .magic-bento-card__title {
   font-family: var(--display); font-variation-settings: 'wdth' 104, 'wght' 650;
   font-size: 1.15rem; color: var(--ink);

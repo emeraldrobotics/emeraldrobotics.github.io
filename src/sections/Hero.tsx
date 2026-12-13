@@ -4,6 +4,7 @@ import Counter from '@/components/reactbits/Counter';
 import RippleDistortion from '@/components/reactbits/RippleDistortion';
 import { Magnetic } from '@/components/Motion';
 import GlassSurface from '@/components/reactbits/GlassSurface';
+import ShootingRobot from '@/components/ShootingRobot';
 import { Trophy, Roster, RobotIcon } from '@/components/Icons';
 import './Hero.css';
 
@@ -122,7 +123,7 @@ export default function Hero({ onTab }: { onTab: (t: 'robot' | 'contact') => voi
             <dd>{program.robot}</dd>
             {/* Where KG parks after driving through the loading screen (src/boot). */}
             <dd className="hero__kg" data-kg-dock>
-              <img src="/assets/boot/kg-parked.webp" alt={`${program.robot}, our DECODE robot`} width="480" height="384" />
+              <ShootingRobot name={program.robot} />
             </dd>
           </div>
           {awards.map(a => (

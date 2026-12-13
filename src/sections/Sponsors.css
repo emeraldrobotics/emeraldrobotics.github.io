@@ -57,10 +57,10 @@
 
 .sp__meta { display: grid; gap: 0.3rem; min-width: 0; }
 .sp__name {
-  font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.16em;
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--ink);
 }
-.sp__note { font-size: 0.6875rem; line-height: 1.35; color: var(--ink-3); text-wrap: pretty; }
+.sp__note { font-size: 0.75rem; line-height: 1.35; color: var(--ink-3); text-wrap: pretty; }
 
 .sp__ext {
   position: absolute; top: 0.85rem; right: 0.95rem;

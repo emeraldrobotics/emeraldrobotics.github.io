@@ -25,17 +25,19 @@
 }
 .chart__plot { padding-block: 0.5rem; }
 .chart__xlab {
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em;
   fill: var(--ink-4); transition: fill .2s var(--ease);
 }
-.chart__xlab.is-on { fill: var(--paper); }
+/* the chart shrinks to a third on a phone and takes its lettering with it */
+@media (max-width: 700px) { .chart__xlab { font-size: 30px; letter-spacing: 0; } }
+.chart__xlab.is-on { fill: var(--ink); }
 .chart__mile circle { transition: r .3s var(--ease); }
 
 .chart__read {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem;
   min-height: 1.4rem; margin-top: 0.45rem; padding-top: 0.5rem;
   border-top: 1px solid var(--rule);
-  font-family: var(--mono); font-size: 0.6875rem;
+  font-family: var(--mono); font-size: 0.75rem;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
 }
 .chart__read b { color: var(--ink); font-weight: 600; }
@@ -48,7 +50,7 @@
   border-bottom: 1px solid var(--rule);
 }
 .chart__table thead th {
-  font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.18em;
+  font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--ink-3); font-weight: 500;
 }
 .chart__table tbody th { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }

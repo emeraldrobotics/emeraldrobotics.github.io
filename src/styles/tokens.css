@@ -17,8 +17,8 @@
   /* --- type ------------------------------------------------------- */
   --ink:        #f2f4f7;   /* headings */
   --ink-2:      #b9c0cb;   /* body */
-  --ink-3:      #8e96a4;   /* secondary */
-  --ink-4:      #6d7583;   /* captions  (4.6:1 on --card, above AA) */
+  --ink-3:      #a4acb9;   /* secondary */
+  --ink-4:      #8f98a7;   /* captions  (6.3:1 on --card) */
 
   /* --- one restrained accent + a cool partner ---------------------- */
   --accent:     #4fe0d8;
@@ -103,10 +103,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .d3 { font-size: clamp(1.25rem, 1.9vw, 1.6rem);  font-variation-settings: 'wdth' 100, 'wght' 600; letter-spacing: -0.018em; line-height: 1.15; }
 
 .mono {
-  font-family: var(--mono); font-size: 0.6875rem; font-weight: 500;
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3);
 }
-.mono-sm { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-4); }
+.mono-sm { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-4); }
 
 .lede {
   font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
@@ -125,7 +125,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .sec-head { display: grid; gap: clamp(0.5rem, 1.2vh, 1rem); margin-bottom: clamp(0.85rem, 2vh, 2.25rem); }
 .sec-index { display: flex; align-items: center; gap: 0.9rem; font-family: var(--mono);
-  font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4); }
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4); }
 .sec-index b { color: var(--accent); font-weight: 500; }
 .sec-index::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
 
@@ -166,7 +166,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: inline-flex; align-items: center; gap: 0.6rem;
   padding: 0.85rem 1.45rem;
   border-radius: var(--r-pill);
-  font-family: var(--mono); font-size: 0.6875rem;
+  font-family: var(--mono); font-size: 0.75rem;
   letter-spacing: 0.1em; text-transform: uppercase;
   border: 1px solid var(--rule-strong); color: var(--ink);
   background: var(--card);
@@ -182,7 +182,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   gap: 0.85rem 2rem; padding: 0.9rem 0;
   border-bottom: 1px solid var(--rule); align-items: baseline;
 }
-.spec dt { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.spec dt { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
 .spec dd { color: var(--ink-2); font-size: 1rem; }
 @media (max-width: 640px) { .spec { grid-template-columns: 1fr; gap: 0.15rem; } }
 
@@ -193,7 +193,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: absolute; left: 50%; top: 0; transform: translate(-50%, -120%);
   z-index: 200; background: var(--ink); color: var(--paper);
   padding: 0.7rem 1.2rem; border-radius: 0 0 var(--r-sm) var(--r-sm);
-  font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
   transition: transform 250ms var(--ease);
 }
 .skip:focus { transform: translate(-50%, 0); }

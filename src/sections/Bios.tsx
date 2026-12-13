@@ -22,16 +22,6 @@ const GROUPS = [
     tint: '#8b7bff', pick: (m: Member) => m.groups.includes('Outreach') },
 ] as const;
 
-const monogram = (name: string) => {
-  const initials = name.split(' ').map(p => p[0]).slice(0, 2).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="534">
-    <rect width="400" height="534" fill="#0f131b"/>
-    <text x="50%" y="52%" font-family="Archivo, sans-serif" font-size="150" font-weight="700"
-      fill="#8592aa" text-anchor="middle" dominant-baseline="middle">${initials}</text>
-  </svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-};
-
 /* Cards are tinted by TEAM, not by group: the group is already the heading
    above them, so the team is the information the card can add. Accents match
    the two teams as they are stated in site.ts. */
@@ -43,7 +33,7 @@ const TEAM = {
 const toItem = (m: Member) => {
   const t = TEAM[m.team];
   return {
-    image: m.photo ?? monogram(m.name),
+    image: m.photo ?? undefined,
     portrait: m.photo ? portraitOf(m.photo) : undefined,
     title: m.name,
     subtitle: t.label,

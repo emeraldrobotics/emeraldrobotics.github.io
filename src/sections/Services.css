@@ -1,19 +1,23 @@
 .svc__grid {
   display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+  border-radius: var(--r-md); overflow: hidden;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
 }
 .svc {
   background: var(--card);
-  backdrop-filter: blur(14px); padding: clamp(1rem, 2.2vh, 1.6rem) clamp(1.1rem, 2.4vw, 1.75rem);
-  display: grid; gap: 1.25rem; align-content: start;
+  backdrop-filter: blur(14px); padding: clamp(1.5rem, 3vw, 2.75rem);
+  display: grid;
 }
-.svc__head { display: flex; align-items: center; gap: 1rem; position: relative; }
+/* Tilt wraps the card's content, so the spacing has to live on it */
+.svc .tilt { display: flex; flex-direction: column; gap: clamp(1.4rem, 3.2vh, 2.25rem); height: 100%; }
+.svc__head { display: flex; align-items: center; gap: clamp(1rem, 1.8vw, 1.6rem); position: relative; }
+.svc__head .d3 { font-size: clamp(1.75rem, 3vw, 2.6rem); line-height: 1.05; margin-bottom: 0.4rem; }
 .svc__mark {
-  flex: none; width: 2.75rem; height: 2.75rem;
+  flex: none; width: clamp(4rem, 6.5vw, 6rem); height: clamp(4rem, 6.5vw, 6rem);
   display: grid; place-items: center;
   border: 1px solid var(--rule-strong); background: var(--paper-2);
 }
-.svc__mark img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; padding: 0.4rem; }
+.svc__mark img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; padding: 14%; }
 .svc__glyph {
   font-family: var(--display); font-variation-settings: 'wdth' 110, 'wght' 800;
   font-size: 1.5rem; color: var(--accent);
@@ -23,8 +27,9 @@
   color: var(--warn); border: 1px solid var(--warn);
   padding: 0.3rem 0.55rem;
 }
-.svc__body { color: var(--ink-3); text-wrap: pretty; max-width: 56ch; }
-.svc .btn { justify-self: start; }
+.svc__body { color: var(--ink-2); font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.55; text-wrap: pretty; max-width: 48ch; }
+/* both buttons sit on the same line, however long the text above is */
+.svc .btn { align-self: flex-start; margin-top: auto; }
 
 /* the typed tail of the heading keeps the display face */
 .svc__typed { font-family: inherit; font-variation-settings: inherit; }
@@ -63,7 +68,7 @@
     radial-gradient(85% 62% at 78% -4%, rgba(110, 219, 154, 0.16), transparent 56%);
 }
 .svc--sharp .svc__mark {
-  border-radius: 12px;
+  border-radius: 22px;
   border-color: rgba(110, 219, 154, 0.28);
   background:
     linear-gradient(112deg, rgba(74, 144, 226, 0.16) 0%, rgba(79, 195, 232, 0.13) 34%,
@@ -124,5 +129,4 @@
 .svc--telemark .d3 {
   text-transform: uppercase;
   letter-spacing: 0.055em;
-  font-size: 0.92em;
 }

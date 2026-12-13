@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { program, teamNumbers } from '@/data/site';
+import Glass from '@/components/Glass';
 import GlassSurface from '@/components/reactbits/GlassSurface';
 import './Nav.css';
 
@@ -73,7 +74,7 @@ export default function Nav({ tab, onTab, onAdmin }: { tab: TabId; onTab: (t: Ta
   return (
     <>
     <nav className={`nav${stuck ? ' is-stuck' : ''}`} aria-label="Primary">
-      <div className="wrap nav__in">
+      <Glass className="wrap nav__in" radius={999} bezel={22} bend={30} frost={7}>
         <button className="nav__brand" onClick={() => { onTab('home'); setOpen(false); }}>
           <img src="/assets/ehs-crest.png" alt="" width="34" height="34" />
           <span>
@@ -127,7 +128,7 @@ export default function Nav({ tab, onTab, onAdmin }: { tab: TabId; onTab: (t: Ta
             <span /><span /><span />
           </button>
         </div>
-      </div>
+      </Glass>
 
     </nav>
 

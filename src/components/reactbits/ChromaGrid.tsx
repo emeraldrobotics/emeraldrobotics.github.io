@@ -1,10 +1,12 @@
 import React, { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import type { Portrait } from '@/data/portraits';
+import BinaryPortrait from '@/components/BinaryPortrait';
 import './ChromaGrid.css';
 
 export interface ChromaItem {
-  image: string;
+  /** missing: the card shows the person's initial instead */
+  image?: string;
   title: string;
   subtitle: string;
   handle?: string;
@@ -216,7 +218,9 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
           }
         >
           <div className="chroma-img-wrapper">
-            {c.portrait ? <ShirtPortrait item={c} portrait={c.portrait} /> : <img src={c.image} alt={c.title} loading="lazy" />}
+            {c.portrait && <ShirtPortrait item={c} portrait={c.portrait} />}
+            {!c.portrait && c.image && <img src={c.image} alt={c.title} loading="lazy" />}
+            {!c.image && <BinaryPortrait name={c.title} tint={c.borderColor ?? '#4fe0d8'} />}
           </div>
           <footer className="chroma-info">
             <h3 className="name">{c.title}</h3>

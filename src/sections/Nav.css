@@ -11,19 +11,11 @@
   max-width: var(--maxw); margin-inline: auto;
   padding: 0.5rem 0.5rem 0.5rem 0.9rem;
   border-radius: var(--r-pill);
-  background: rgba(18,20,27,0.55);
-  backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255,255,255,0.13);
-  box-shadow:
-    0 1px 2px rgba(0,0,0,0.4),
-    0 8px 28px rgba(0,0,0,0.45),
-    inset 0 1px 0 rgba(255,255,255,0.14);
-  transition: background 260ms var(--ease), box-shadow 260ms var(--ease);
+  /* the fill, blur and edge light belong to the glass inside (Glass.tsx); a
+     backdrop-filter here as well would hide the page from it */
+  --glass-tint: rgba(18,20,27,0.5);
 }
-.nav.is-stuck .nav__in {
-  background: rgba(18,20,27,0.82);
-  box-shadow: 0 2px 6px rgba(20,22,27,0.07), 0 14px 40px rgba(20,22,27,0.12), inset 0 1px 0 rgba(255,255,255,0.14);
-}
+.nav.is-stuck .nav__in { --glass-tint: rgba(18,20,27,0.74); }
 
 .nav__brand { display: flex; align-items: center; gap: 0.6rem; flex: none; text-align: left; }
 .nav__brand img { width: 30px; height: 30px; object-fit: contain; }
@@ -32,7 +24,7 @@
   font-family: var(--display); font-variation-settings: 'wdth' 100, 'wght' 650;
   font-size: 0.875rem; color: var(--ink); letter-spacing: -0.01em;
 }
-.nav__brand em { font-style: normal; color: var(--ink-4); font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.1em; }
+.nav__brand em { font-style: normal; color: var(--ink-4); font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.1em; }
 
 .nav__links { position: relative; display: flex; gap: 0.15rem; margin-left: auto; }
 
